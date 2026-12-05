@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PathMap>$(MSBuildProjectDirectory)=/_/src/TsqlCompatCheck</PathMap>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>tsql-compat-check</ToolCommandName>
+    <PackageId>TsqlCompatCheck</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Offline compatibility checks for T-SQL scripts targeting SQL Server 2016–2022.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>sql-server;tsql;compatibility;cli;ci</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="180.154.0" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../THIRD-PARTY-SCRIPTDOM-LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,28 @@
+name: CLI checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: dotnet restore src/TsqlCompatCheck --locked-mode
+      - run: dotnet build src/TsqlCompatCheck -c Release --no-restore
+      - run: python tests/cli_tests.py -v
+      - run: dotnet pack src/TsqlCompatCheck -c Release --no-build -o artifacts
